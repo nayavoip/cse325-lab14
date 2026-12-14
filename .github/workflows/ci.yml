@@ -1,0 +1,21 @@
+name: CI
+on: [push]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest test_smart_system.py -v
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t cse325-lab14 .
+      - run: docker run --rm cse325-lab14 whoami
+      - run: docker run --rm cse325-lab14 python smart_system.py
