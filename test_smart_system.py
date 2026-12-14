@@ -148,5 +148,3 @@ class TestTasksAndFunctions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-
-def test_deliberate_failure():    assert 2 + 2 == 5
